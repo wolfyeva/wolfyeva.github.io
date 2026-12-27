@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wolfyeva — Computer Vision &amp; Software Engineering</title>
+  <meta name="description" content="Explore a badminton tracking model frame by frame, follow a Mini LISP interpreter through a conditional, and see how I test a JavaFX desktop app.">
+  <meta name="theme-color" content="#0a0c0e">
+  <link rel="canonical" href="https://wolfyeva.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wolfyeva — Computer Vision &amp; Software Engineering">
+  <meta property="og:description" content="An interactive look at shuttlecock tracking and selected software projects by Wolfyeva.">
+  <meta property="og:url" content="https://wolfyeva.github.io/">
+  <meta property="og:image" content="https://wolfyeva.github.io/assets/shuttle.webp">
+  <meta property="og:image:alt" content="A feather shuttlecock in flight against a dark background.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="interactions.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wordmark" viewBox="0 0 38 24"><path fill="currentColor" stroke="none" d="M0 0h6l3 15 7-15h6l3 15 7-15h6L27 24h-6L18 9l-7 15H5z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path d="M9 21v-3.7c0-1 .3-1.6.7-2-3.1-.4-6.2-1.3-6.2-6A4.6 4.6 0 0 1 5 5.8 5.2 5.2 0 0 1 5.2 2s1.3-.4 4.1 1.5a14 14 0 0 1 5.4 0C17.4 1.6 18.8 2 18.8 2a5.2 5.2 0 0 1 .2 3.8 4.6 4.6 0 0 1 1.5 3.5c0 4.7-3.1 5.6-6.2 6 .5.5.7 1.2.7 2V21M9 18.5c-4 1.3-4.1-2.1-6-2.7"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10m-5-5v10"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+  <header class="mast wrap">
+    <a class="brand" href="#top" aria-label="Wolfyeva home"><svg aria-hidden="true"><use href="#wordmark"/></svg>Wolfyeva</a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="github" href="https://github.com/wolfyeva" aria-label="Wolfyeva on GitHub"><svg aria-hidden="true"><use href="#git"/></svg><span>GitHub</span><svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+  </header>
+  <main id="main">
+    <div class="hero wrap">
+      <div class="intro">
+        <p class="discipline mono">Computer vision <span>/</span> Software engineering</p>
+        <h1>Hi, I’m<br>Wolfyeva<span>.</span></h1>
+        <p class="lede">I build tools for analyzing sports video, from tracking a shuttlecock in flight to inspecting predictions frame by frame.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="btn" href="Wolfyeva-Resume.pdf" download>Résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
+        </div>
+      </div>
+      <figure class="hero-art" aria-label="Concept illustration of shuttlecock tracking">
+        <img src="assets/shuttle.webp" alt="Illustration of a white feather shuttlecock in flight" width="1536" height="1024" fetchpriority="high">
+        <svg class="reticle" viewBox="0 0 768 512" aria-hidden="true">
+          <defs>
+            <pattern id="mesh" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M0 54V0H54" stroke="#b7c8cc" stroke-opacity=".13" fill="none"/></pattern>
+            <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".2" stop-color="white" stop-opacity=".95"/><stop offset="1" stop-color="white" stop-opacity=".3"/></linearGradient>
+            <mask id="fademask"><rect width="768" height="512" fill="url(#fade)"/></mask>
+          </defs>
+          <g mask="url(#fademask)">
+            <rect width="768" height="512" fill="url(#mesh)"/>
+            <path d="M103 108h10m-5-5v10M103 270h10m-5-5v10m535 211h10m-5-5v10m-5-329h10m-5-5v10m49 167h10m-5-5v10M319 486h10m-5-5v10" stroke="#b9c3bf" opacity=".7"/>
+          </g>
+          <path d="M148 58V23h35M570 23h35v35M148 418v35h35m387 0h35v-35" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M238 368Q461 339 749 49" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 7" fill="none" opacity=".8"/>
+          <g fill="currentColor"><circle cx="238" cy="368" r="5"/><circle cx="334" cy="345" r="3.5"/><circle cx="436" cy="299" r="3.5"/><circle cx="542" cy="232" r="3.5"/><circle cx="653" cy="141" r="3"/></g>
+          <circle cx="238" cy="368" r="12" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+        <span class="art-label mono" aria-hidden="true">Shuttlecock</span>
+        <button class="layer mono" type="button" aria-pressed="true" aria-label="Show illustrative tracking overlay" hidden><svg aria-hidden="true"><use href="#scan"/></svg> Overlay <span></span></button>
+      </figure>
+    </div>
+
+    <section class="work wrap section" id="work" aria-labelledby="projects-title">
+      <div class="title-row">
+        <h2 id="projects-title">Selected projects<span>.</span></h2>
+        <a class="textlink" href="https://github.com/wolfyeva?tab=repositories">All repositories <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <article class="project featured">
+        <div class="project-copy">
+          <p class="kicker mono">01 &nbsp;/&nbsp; Computer vision</p>
+          <h3><a href="https://github.com/wolfyeva/TrackNetV2">TrackNetV2 <svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>Follow a shuttlecock through a badminton rally. The tracker writes an annotated video and a CSV that stays in sync even when the model loses sight of the shuttlecock.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>OpenCV</li></ul>
+          <div class="links"><a class="textlink accent" href="#research">Read the case study <svg aria-hidden="true"><use href="#down"/></svg></a><a class="textlink" href="https://github.com/wolfyeva/TrackNetV2">Source <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+        </div>
+        <figure class="tracker">
+          <div class="plot-head mono"><span>Rally trajectory</span><span id="frame-status">61 frames</span></div>
+          <div class="plot">
+            <svg id="plot-svg" viewBox="0 0 480 236" role="img" aria-label="The predicted shuttlecock positions rise from the lower left, peak near frame 18, then fall to the right. Frames 56 to 60 have no detection.">
+              <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#52605c" opacity=".7"/></pattern></defs>
+              <rect fill="url(#dots)" width="480" height="236"/>
+              <g fill="none" stroke="#708781" opacity=".32"><path d="M1 49h478M1 113h478M1 177h478M81 0v236M241 0v236M401 0v236"/></g>
+              <g id="track-data"></g>
+            </svg>
+            <p id="plot-fallback">Explore the <a href="assets/rally_ball.csv">frame data</a> from a 61-frame rally clip.</p>
+          </div>
+          <div id="controls" hidden>
+            <div class="telemetry mono"><output id="frame-number" for="frame"></output><span id="xy"></span></div>
+            <div class="scrub">
+              <button type="button" id="play" aria-label="Play trajectory"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 3v14l12-7z"/></svg></button>
+              <input type="range" min="0" max="60" step="1" value="26" id="frame" aria-label="Video frame, numbered from zero">
+              <button type="button" id="replay" aria-label="Restart trajectory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button>
+            </div>
+          </div>
+          <figcaption>One clip, in image pixels. <a href="assets/rally_ball.csv" download>Download CSV</a></figcaption>
+        </figure>
+      </article>
+      <div class="pair">
+        <article class="project">
+          <div class="lisp-demo" aria-label="Example of evaluating a conditional">
+            <div class="terminal">
+              <div class="terminal-title mono"><i></i><i></i><i></i> branch.lsp</div>
+              <code>(<b>if</b> <span id="condition">#f</span> <span id="divide">(/ 5 0)</span> <span id="literal">17</span>)</code>
+              <div class="result"><span aria-hidden="true">→</span> <output id="lisp-result">17</output></div>
+              <button type="button" id="branch" hidden>Try #t</button>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="kicker mono">02 &nbsp;/&nbsp; Language implementation</p>
+            <h3><a href="https://github.com/wolfyeva/Mini_LISP_Interpreter">Mini LISP <span>Interpreter <svg aria-hidden="true"><use href="#external"/></svg></span></a></h3>
+            <p>Why does a program with division by zero return 17? The interpreter builds a syntax tree and evaluates only the branch chosen by <code>if</code>. This example illustrates both outcomes.</p>
+            <ul class="tags" aria-label="Technologies"><li>C</li><li>Flex</li><li>Bison</li></ul>
+            <div class="links"><a class="textlink" href="https://github.com/wolfyeva/Mini_LISP_Interpreter/blob/main/src/ast.c#L139-L176">Evaluator <svg aria-hidden="true"><use href="#external"/></svg></a><a class="textlink" href="https://github.com/wolfyeva/Mini_LISP_Interpreter/blob/main/tests/test_interpreter.py">CLI tests <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+          </div>
+        </article>
+        <article class="project">
+          <a class="stock-demo" href="assets/replay.png" aria-label="Open the full-size stock trading simulator screenshot"><img src="assets/replay.png" width="1040" height="658" loading="lazy" alt="JavaFX dashboard with a simulated trade, price chart, volume, and RSI"></a>
+          <div class="project-copy">
+            <p class="kicker mono">03 &nbsp;/&nbsp; Desktop software</p>
+            <h3><a href="https://github.com/wolfyeva/Stock_Trading_Platform">Stock Trading <span>Platform <svg aria-hidden="true"><use href="#external"/></svg></span></a></h3>
+            <p>Replay historical prices and place simulated orders in a JavaFX desktop app. On Windows and Linux, a test runs the packaged app and checks that the balance survives a new sign-in.</p>
+            <ul class="tags" aria-label="Technologies"><li>Java</li><li>JavaFX</li><li>JUnit</li><li>Maven</li></ul>
+            <div class="links"><a class="textlink" href="https://github.com/wolfyeva/Stock_Trading_Platform/blob/main/src/test/java/finalProject/controllers/DesktopFlowIT.java">UI test <svg aria-hidden="true"><use href="#external"/></svg></a><a class="textlink" href="https://github.com/wolfyeva/Stock_Trading_Platform/actions/workflows/build.yml">CI runs <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="research" class="section wrap research" aria-labelledby="study-title">
+      <div>
+        <p class="kicker mono">Research &nbsp;/&nbsp; Tracking in sports video</p>
+        <h2 id="study-title">What happens when the model loses the shuttlecock<span>?</span></h2>
+        <p>A coach or annotator needs a prediction and a video frame to refer to the same instant. Skipping one row when the model finds nothing would shift every subsequent row.</p>
+        <figure class="snippet">
+          <table>
+            <caption>End of the sample clip</caption>
+            <thead><tr><th>Frame</th><th>Visibility</th><th>X</th><th>Y</th></tr></thead>
+            <tbody>
+              <tr><td>54</td><td>1</td><td>830</td><td>405</td></tr>
+              <tr><td>55</td><td>1</td><td>830</td><td>405</td></tr>
+              <tr><td>56</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td>57</td><td>0</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <figcaption><a href="#work" id="jump-frame">Inspect frame 56 in the explorer ↑</a></figcaption>
+        </figure>
+      </div>
+      <div class="notes">
+        <h3>Preserve every frame</h3>
+        <p>In this 61-frame clip, the tracker reports positions for frames 0–55. Starting at frame 56, <code>Visibility=0</code> tells the reader to ignore both coordinates. Checking that flag also preserves a real detection at the image origin.</p>
+        <h3>Handle the final window</h3>
+        <p>The pretrained model processes three frames at a time. For this clip, <a href="https://github.com/wolfyeva/TrackNetV2/blob/main/predict.py#L68-L94">the prediction script</a> repeats the last frame twice to complete the input, then writes only the 61 original frames.</p>
+        <h3>Separate examples from evaluation</h3>
+        <p>This clip shows predictions. Measuring accuracy would require ground-truth labels, a distance tolerance, and matches set aside from model selection. I’d also count each frame once when comparing overlapping predictions.</p>
+        <a class="textlink accent" href="https://github.com/wolfyeva/TrackNetV2/blob/main/docs/training.md">Training and evaluation guide <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+    <section class="section wrap about" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About me<span>.</span></h2>
+        <p class="location mono"><svg aria-hidden="true"><use href="#pin"/></svg>Taiwan</p>
+      </div>
+      <div>
+        <p>I’m Wolfyeva. I work on computer vision for sports video and enjoy making research code easier to run, test, and inspect.</p>
+        <p>When a TrackNetV2 user reported that training failed on Windows, I reproduced the problem and traced it to a hard-coded path separator. I switched the loader to platform-aware paths and <a href="https://github.com/wolfyeva/TrackNetV2/issues/1#issuecomment-8122219371">documented how to rebuild cached indexes</a>.</p>
+        <div class="actions">
+          <a class="btn primary" href="Wolfyeva-Resume.pdf">View résumé <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="btn" href="https://github.com/wolfyeva"><svg aria-hidden="true"><use href="#git"/></svg> GitHub profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#wordmark"/></svg>Wolfyeva</a>
+    <small>Cover art generated with AI. The trajectory explorer uses published model output.</small>
+    <a class="textlink" href="#top">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
+</body>
+</html>
