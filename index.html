@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Wolfyeva — Computer Vision &amp; Software Engineering</title>
-  <meta name="description" content="Explore a badminton tracking model frame by frame, follow a Mini LISP interpreter through a conditional, and see how I test a JavaFX desktop app.">
+  <meta name="description" content="Wolfyeva’s work in sports video and desktop software. Read the S² Revision 2 thesis summary, explore TrackNetV2, and see the Stock Trading Platform.">
   <meta name="theme-color" content="#0a0c0e">
   <link rel="canonical" href="https://wolfyeva.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wolfyeva — Computer Vision &amp; Software Engineering">
-  <meta property="og:description" content="An interactive look at shuttlecock tracking and selected software projects by Wolfyeva.">
+  <meta property="og:description" content="S² Revision 2, TrackNetV2, and Stock Trading Platform. Selected work in computer vision and software engineering.">
   <meta property="og:url" content="https://wolfyeva.github.io/">
   <meta property="og:image" content="https://wolfyeva.github.io/assets/shuttle.webp">
   <meta property="og:image:alt" content="A feather shuttlecock in flight against a dark background.">
@@ -33,7 +33,7 @@
     <a class="brand" href="#top" aria-label="Wolfyeva home"><svg aria-hidden="true"><use href="#wordmark"/></svg>Wolfyeva</a>
     <nav aria-label="Main">
       <a href="#work">Projects</a>
-      <a href="#research">Research</a>
+      <a href="#research">Thesis</a>
       <a href="#about">About</a>
     </nav>
     <a class="github" href="https://github.com/wolfyeva" aria-label="Wolfyeva on GitHub"><svg aria-hidden="true"><use href="#git"/></svg><span>GitHub</span><svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
@@ -43,7 +43,7 @@
       <div class="intro">
         <p class="discipline mono">Computer vision <span>/</span> Software engineering</p>
         <h1>Hi, I’m<br>Wolfyeva<span>.</span></h1>
-        <p class="lede">I build tools for analyzing sports video, from tracking a shuttlecock in flight to inspecting predictions frame by frame.</p>
+        <p class="lede">I build tools for badminton video analysis. My work helps people review each shot and trace the shuttlecock’s flight, frame by frame.</p>
         <div class="actions">
           <a class="btn primary" href="#work">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
           <a class="btn" href="Wolfyeva-Resume.pdf" download>Résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
@@ -76,13 +76,26 @@
         <h2 id="projects-title">Selected projects<span>.</span></h2>
         <a class="textlink" href="https://github.com/wolfyeva?tab=repositories">All repositories <svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
-      <article class="project featured">
+      <article class="project featured thesis" id="research" aria-labelledby="thesis-title">
         <div class="project-copy">
-          <p class="kicker mono">01 &nbsp;/&nbsp; Computer vision</p>
+          <p class="kicker mono">01 &nbsp;/&nbsp; Master’s thesis</p>
+          <h3 id="thesis-title">S² Revision 2</h3>
+          <p>Which frame shows the racket hitting the shuttlecock? For my master’s thesis, I built a desktop tool that helps reviewers find that moment in badminton videos and keep the labels for adjacent shots consistent.</p>
+          <ul class="tags" aria-label="Focus and technologies"><li>Video annotation</li><li>Python</li><li>PyQt5</li></ul>
+          <p class="private-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Private research project</p>
+        </div>
+        <div class="thesis-type" aria-hidden="true">
+          <div class="court-lines"></div>
+          <span>S²</span>
+        </div>
+      </article>
+      <article class="project featured" id="tracknet">
+        <div class="project-copy">
+          <p class="kicker mono">02 &nbsp;/&nbsp; Computer vision</p>
           <h3><a href="https://github.com/wolfyeva/TrackNetV2">TrackNetV2 <svg aria-hidden="true"><use href="#external"/></svg></a></h3>
           <p>Follow a shuttlecock through a badminton rally. The tracker writes an annotated video and a CSV that stays in sync even when the model loses sight of the shuttlecock.</p>
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>OpenCV</li></ul>
-          <div class="links"><a class="textlink accent" href="#research">Read the case study <svg aria-hidden="true"><use href="#down"/></svg></a><a class="textlink" href="https://github.com/wolfyeva/TrackNetV2">Source <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+          <div class="links"><a class="textlink accent" href="#case-study">Read the case study <svg aria-hidden="true"><use href="#down"/></svg></a><a class="textlink" href="https://github.com/wolfyeva/TrackNetV2">Source <svg aria-hidden="true"><use href="#external"/></svg></a></div>
         </div>
         <figure class="tracker">
           <div class="plot-head mono"><span>Rally trajectory</span><span id="frame-status">61 frames</span></div>
@@ -103,42 +116,23 @@
               <button type="button" id="replay" aria-label="Restart trajectory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button>
             </div>
           </div>
-          <figcaption>One clip, in image pixels. <a href="assets/rally_ball.csv" download>Download CSV</a></figcaption>
+          <figcaption>TrackNetV2 · Image pixels <a href="assets/rally_ball.csv" download>Download CSV</a></figcaption>
         </figure>
       </article>
-      <div class="pair">
-        <article class="project">
-          <div class="lisp-demo" aria-label="Example of evaluating a conditional">
-            <div class="terminal">
-              <div class="terminal-title mono"><i></i><i></i><i></i> branch.lsp</div>
-              <code>(<b>if</b> <span id="condition">#f</span> <span id="divide">(/ 5 0)</span> <span id="literal">17</span>)</code>
-              <div class="result"><span aria-hidden="true">→</span> <output id="lisp-result">17</output></div>
-              <button type="button" id="branch" hidden>Try #t</button>
-            </div>
-          </div>
-          <div class="project-copy">
-            <p class="kicker mono">02 &nbsp;/&nbsp; Language implementation</p>
-            <h3><a href="https://github.com/wolfyeva/Mini_LISP_Interpreter">Mini LISP <span>Interpreter <svg aria-hidden="true"><use href="#external"/></svg></span></a></h3>
-            <p>Why does a program with division by zero return 17? The interpreter builds a syntax tree and evaluates only the branch chosen by <code>if</code>. This example illustrates both outcomes.</p>
-            <ul class="tags" aria-label="Technologies"><li>C</li><li>Flex</li><li>Bison</li></ul>
-            <div class="links"><a class="textlink" href="https://github.com/wolfyeva/Mini_LISP_Interpreter/blob/main/src/ast.c#L139-L176">Evaluator <svg aria-hidden="true"><use href="#external"/></svg></a><a class="textlink" href="https://github.com/wolfyeva/Mini_LISP_Interpreter/blob/main/tests/test_interpreter.py">CLI tests <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-          </div>
-        </article>
-        <article class="project">
-          <a class="stock-demo" href="assets/replay.png" aria-label="Open the full-size stock trading simulator screenshot"><img src="assets/replay.png" width="1040" height="658" loading="lazy" alt="JavaFX dashboard with a simulated trade, price chart, volume, and RSI"></a>
-          <div class="project-copy">
-            <p class="kicker mono">03 &nbsp;/&nbsp; Desktop software</p>
-            <h3><a href="https://github.com/wolfyeva/Stock_Trading_Platform">Stock Trading <span>Platform <svg aria-hidden="true"><use href="#external"/></svg></span></a></h3>
-            <p>Replay historical prices and place simulated orders in a JavaFX desktop app. On Windows and Linux, a test runs the packaged app and checks that the balance survives a new sign-in.</p>
-            <ul class="tags" aria-label="Technologies"><li>Java</li><li>JavaFX</li><li>JUnit</li><li>Maven</li></ul>
-            <div class="links"><a class="textlink" href="https://github.com/wolfyeva/Stock_Trading_Platform/blob/main/src/test/java/finalProject/controllers/DesktopFlowIT.java">UI test <svg aria-hidden="true"><use href="#external"/></svg></a><a class="textlink" href="https://github.com/wolfyeva/Stock_Trading_Platform/actions/workflows/build.yml">CI runs <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-          </div>
-        </article>
-      </div>
+      <article class="project featured stock" id="stock">
+        <div class="project-copy">
+          <p class="kicker mono">03 &nbsp;/&nbsp; Desktop software</p>
+          <h3><a href="https://github.com/wolfyeva/Stock_Trading_Platform">Stock Trading <span>Platform <svg aria-hidden="true"><use href="#external"/></svg></span></a></h3>
+          <p>Replay historical prices and place simulated orders in a JavaFX desktop app. On Windows and Linux, a test runs the packaged app and checks that the balance survives a new sign-in.</p>
+          <ul class="tags" aria-label="Technologies"><li>Java</li><li>JavaFX</li><li>JUnit</li><li>Maven</li></ul>
+          <div class="links"><a class="textlink" href="https://github.com/wolfyeva/Stock_Trading_Platform/blob/main/src/test/java/finalProject/controllers/DesktopFlowIT.java">UI test <svg aria-hidden="true"><use href="#external"/></svg></a><a class="textlink" href="https://github.com/wolfyeva/Stock_Trading_Platform/actions/workflows/build.yml">CI runs <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+        </div>
+        <a class="stock-demo" href="assets/replay.png" aria-label="Open the full-size stock trading simulator screenshot"><img src="assets/replay.png" width="1040" height="658" loading="lazy" alt="JavaFX dashboard with a simulated trade, price chart, volume, and RSI"></a>
+      </article>
     </section>
-    <section id="research" class="section wrap research" aria-labelledby="study-title">
+    <section id="case-study" class="section wrap research" aria-labelledby="study-title">
       <div>
-        <p class="kicker mono">Research &nbsp;/&nbsp; Tracking in sports video</p>
+        <p class="kicker mono">TrackNetV2 &nbsp;/&nbsp; Case study</p>
         <h2 id="study-title">What happens when the model loses the shuttlecock<span>?</span></h2>
         <p>A coach or annotator needs a prediction and a video frame to refer to the same instant. Skipping one row when the model finds nothing would shift every subsequent row.</p>
         <figure class="snippet">
@@ -152,7 +146,7 @@
               <tr><td>57</td><td>0</td><td>0</td><td>0</td></tr>
             </tbody>
           </table>
-          <figcaption><a href="#work" id="jump-frame">Inspect frame 56 in the explorer ↑</a></figcaption>
+          <figcaption><a href="#tracknet" id="jump-frame">Inspect frame 56 in the explorer ↑</a></figcaption>
         </figure>
       </div>
       <div class="notes">
@@ -171,7 +165,7 @@
         <p class="location mono"><svg aria-hidden="true"><use href="#pin"/></svg>Taiwan</p>
       </div>
       <div>
-        <p>I’m Wolfyeva. I work on computer vision for sports video and enjoy making research code easier to run, test, and inspect.</p>
+        <p>I’m Wolfyeva. I bring computer vision and desktop software together to help people inspect video one frame at a time.</p>
         <p>When a TrackNetV2 user reported that training failed on Windows, I reproduced the problem and traced it to a hard-coded path separator. I switched the loader to platform-aware paths and <a href="https://github.com/wolfyeva/TrackNetV2/issues/1#issuecomment-8122219371">documented how to rebuild cached indexes</a>.</p>
         <div class="actions">
           <a class="btn primary" href="Wolfyeva-Resume.pdf">View résumé <svg aria-hidden="true"><use href="#external"/></svg></a>
@@ -182,7 +176,7 @@
   </main>
   <footer class="wrap">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#wordmark"/></svg>Wolfyeva</a>
-    <small>Cover art generated with AI. The trajectory explorer uses published model output.</small>
+    <small>AI-generated cover art. The interactive plot uses public TrackNetV2 predictions.</small>
     <a class="textlink" href="#top">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
   </footer>
 </body>

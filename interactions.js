@@ -8,18 +8,6 @@ overlay.addEventListener('click', () => {
   overlay.setAttribute('aria-pressed', String(!hidden));
 });
 
-// A two-case illustration of the interpreter's conditional evaluation rule.
-const branch = byId('branch');
-branch.hidden = false;
-branch.addEventListener('click', () => {
-  const chooseFirst = byId('condition').textContent === '#f';
-  byId('condition').textContent = chooseFirst ? '#t' : '#f';
-  byId('divide').classList.toggle('chosen', chooseFirst);
-  byId('literal').classList.toggle('skipped', chooseFirst);
-  byId('lisp-result').textContent = chooseFirst ? 'Division by zero.' : '17';
-  branch.textContent = chooseFirst ? 'Try #f' : 'Try #t';
-});
-
 function parseRally(text) {
   const [header, ...lines] = text.trim().split(/\r?\n/);
   if (header !== 'Frame,Visibility,X,Y' || lines.length !== 61) throw Error('Unexpected sample');
