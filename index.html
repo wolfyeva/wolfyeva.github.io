@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Wolfyeva — Computer Vision &amp; Software Engineering</title>
-  <meta name="description" content="Wolfyeva’s work in sports video and desktop software. Read the S² Revision 2 thesis summary, explore TrackNetV2, and see the Stock Trading Platform.">
+  <meta name="description" content="Explore Wolfyeva’s S² Label Revision Tool for badminton video review, TrackNetV2 shuttlecock tracking and a JavaFX trading simulator.">
   <meta name="theme-color" content="#0a0c0e">
   <link rel="canonical" href="https://wolfyeva.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wolfyeva — Computer Vision &amp; Software Engineering">
-  <meta property="og:description" content="S² Revision 2, TrackNetV2, and Stock Trading Platform. Selected work in computer vision and software engineering.">
+  <meta property="og:description" content="S² Label Revision Tool, TrackNetV2 and Stock Trading Platform. Selected work in computer vision, human–computer interaction and software engineering.">
   <meta property="og:url" content="https://wolfyeva.github.io/">
   <meta property="og:image" content="https://wolfyeva.github.io/assets/shuttle.webp">
   <meta property="og:image:alt" content="A feather shuttlecock in flight against a dark background.">
@@ -43,7 +43,7 @@
       <div class="intro">
         <p class="discipline mono">Computer vision <span>/</span> Software engineering</p>
         <h1>Hi, I’m<br>Wolfyeva<span>.</span></h1>
-        <p class="lede">I build tools for badminton video analysis. My work helps people review each shot and trace the shuttlecock’s flight, frame by frame.</p>
+        <p class="lede">I build computer vision tools for badminton. My work helps people follow the shuttlecock, check a model’s predictions and correct shot labels frame by frame.</p>
         <div class="actions">
           <a class="btn primary" href="#work">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
           <a class="btn" href="Wolfyeva-Resume.pdf" download>Résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
@@ -79,14 +79,29 @@
       <article class="project featured thesis" id="research" aria-labelledby="thesis-title">
         <div class="project-copy">
           <p class="kicker mono">01 &nbsp;/&nbsp; Master’s thesis</p>
-          <h3 id="thesis-title">S² Revision 2</h3>
-          <p>Which frame shows the racket hitting the shuttlecock? For my master’s thesis, I built a desktop tool that helps reviewers find that moment in badminton videos and keep the labels for adjacent shots consistent.</p>
-          <ul class="tags" aria-label="Focus and technologies"><li>Video annotation</li><li>Python</li><li>PyQt5</li></ul>
-          <p class="private-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Private research project</p>
+          <h3 id="thesis-title">S² Label Revision Tool</h3>
+          <p>A single racket contact ends one shot and starts the next. If a reviewer corrects only one timestamp, the two shots can disagree about when contact happened.</p>
+          <p>For my master’s thesis, I built a desktop editor for badminton singles. Reviewers can move that shared boundary directly on the video and check both shots together.</p>
+          <ul class="tags" aria-label="Research areas and technologies"><li>HCI</li><li>Computer vision</li><li>Python</li><li>PyQt5</li><li>OpenCV</li><li>NumPy</li><li>pandas</li></ul>
+          <p class="private-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Source code and research data are private</p>
         </div>
         <div class="thesis-type" aria-hidden="true">
           <div class="court-lines"></div>
           <span>S²</span>
+        </div>
+        <div class="thesis-workflow">
+          <section>
+            <h4>See the evidence</h4>
+            <p>OpenCV overlays the shuttle path, player positions and landing point on each frame. Visual cues distinguish observations from estimates when tracking drops out.</p>
+          </section>
+          <section>
+            <h4>Review a warning</h4>
+            <p>A smash labeled with a low contact prompts a second look. I designed the PyQt5 controls so a reviewer can check the footage, change the label and undo the edit without leaving the rally.</p>
+          </section>
+          <section>
+            <h4>Keep the labels in sync</h4>
+            <p>NumPy handles court coordinates and pandas manages the annotation tables. The editor connects each rally’s tracking frames to the match timeline so a correction lands on the intended shot.</p>
+          </section>
         </div>
       </article>
       <article class="project featured" id="tracknet">
@@ -165,7 +180,7 @@
         <p class="location mono"><svg aria-hidden="true"><use href="#pin"/></svg>Taiwan</p>
       </div>
       <div>
-        <p>I’m Wolfyeva. I bring computer vision and desktop software together to help people inspect video one frame at a time.</p>
+        <p>I’m Wolfyeva. I work at the intersection of computer vision and human–computer interaction (HCI). In my thesis project, I focused on what a reviewer needs to see before deciding whether to trust a prediction.</p>
         <p>When a TrackNetV2 user reported that training failed on Windows, I reproduced the problem and traced it to a hard-coded path separator. I switched the loader to platform-aware paths and <a href="https://github.com/wolfyeva/TrackNetV2/issues/1#issuecomment-8122219371">documented how to rebuild cached indexes</a>.</p>
         <div class="actions">
           <a class="btn primary" href="Wolfyeva-Resume.pdf">View résumé <svg aria-hidden="true"><use href="#external"/></svg></a>

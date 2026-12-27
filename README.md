@@ -10,8 +10,7 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and 
 
 ## Selected work
 
-- **S² Revision 2** is my master’s thesis project on reviewing shot annotations in badminton video. Only a short summary is public.
-
+- **[S² Label Revision Tool](https://wolfyeva.github.io/#research)** is my master’s thesis project in computer vision and human–computer interaction. The editor uses Python, PyQt5 and OpenCV to review badminton video, with NumPy and pandas for coordinates and labels. The portfolio describes the interface and review workflow. Source code, footage and research records remain private.
 - [TrackNetV2](https://github.com/wolfyeva/TrackNetV2) supplies the [61-frame prediction sample](https://github.com/wolfyeva/TrackNetV2/blob/main/examples/rally_ball.csv). The chart uses equal X and Y scales in image space. Playback is slowed for inspection. Frames 56–60 have no position. This clip illustrates the output format and cannot measure accuracy.
 - [Stock Trading Platform](https://github.com/wolfyeva/Stock_Trading_Platform) supplies the [JavaFX screenshot](https://github.com/wolfyeva/Stock_Trading_Platform/blob/main/docs/images/replay.png).
 
